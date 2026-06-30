@@ -11,6 +11,8 @@ const Product = () => {
   const [productData, setProductData] = useState(false);
   const [image, setImage] = useState('')
   const [size,setSize] = useState('')
+  // new  
+  const [added, setAdded] = useState(false);
 
   const fetchProductData = async () => {
 
@@ -23,6 +25,23 @@ const Product = () => {
     })
 
   }
+//  Add to Cart button ko temporarily "Added to Cart ✓" me badalna.
+  const handleAddToCart = () => {
+
+    if (!size) {
+        addToCart(productData._id, size);
+        return;
+    }
+
+    addToCart(productData._id, size);
+
+    setAdded(true);
+
+    setTimeout(() => {
+        setAdded(false);
+    }, 2000);
+
+}
 
   useEffect(() => {
     fetchProductData();
@@ -68,7 +87,17 @@ const Product = () => {
                 ))}
               </div>
           </div>
-          <button onClick={()=>addToCart(productData._id,size)} className='bg-black text-white px-8 py-3 text-sm active:bg-gray-700'>ADD TO CART</button>
+          {/* <button onClick={()=>addToCart(productData._id,size)} className='bg-black text-white px-8 py-3 text-sm active:bg-gray-700'>ADD TO CART</button> */}
+          <button
+    onClick={handleAddToCart}
+    className={`px-8 py-3 text-sm transition-all duration-300 ${
+        added
+            ? "bg-green-600 text-white"
+            : "bg-black text-white active:bg-gray-700"
+    }`}
+>
+    {added ? "✓ ADDED TO CART" : "ADD TO CART"}
+</button>
           <hr className='mt-8 sm:w-4/5' />
           <div className='text-sm text-gray-500 mt-5 flex flex-col gap-1'>
               <p>100% Original product.</p>
